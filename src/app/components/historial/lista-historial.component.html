@@ -1,0 +1,80 @@
+<!-- src/app/components/historial/lista-historial.component.html -->
+
+<div class="min-h-screen bg-gray-100">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center">
+          <span class="text-2xl font-bold text-blue-600">📚 Biblioteca</span>
+        </div>
+        <button 
+          (click)="volver()"
+          class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition"
+        >
+          ← Volver a Libros
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Historial de Acciones</h1>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
+      <p class="mt-4 text-gray-600">Cargando historial...</p>
+    </div>
+
+    <!-- Lista de eventos -->
+    <div *ngIf="!loading && historial.length > 0" class="space-y-4">
+      <div *ngFor="let evento of historial" 
+           class="bg-white rounded-lg shadow p-4 flex items-start space-x-4 hover:bg-gray-50 transition">
+        
+        <!-- Icono según acción -->
+        <div class="flex-shrink-0">
+          <span *ngIf="evento.accion.includes('préstamo')" class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-blue-100 text-blue-600">
+            📖
+          </span>
+          <span *ngIf="evento.accion.includes('devolución')" class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-green-100 text-green-600">
+            ✅
+          </span>
+          <span *ngIf="evento.accion.includes('multa')" class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-red-100 text-red-600">
+            ⚠️
+          </span>
+          <span *ngIf="!evento.accion.includes('préstamo') && !evento.accion.includes('devolución') && !evento.accion.includes('multa')" class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 text-gray-600">
+            ℹ️
+          </span>
+        </div>
+
+        <!-- Detalles -->
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-gray-900 capitalize">
+            {{ evento.accion }}
+          </p>
+          <p class="text-xs text-gray-500 mt-1">
+            Libro ID: {{ evento.id_libro }} | Fecha: {{ evento.fecha }}
+          </p>
+        </div>
+
+        <!-- ID del evento -->
+        <div class="flex-shrink-0 text-right">
+          <span class="text-xs text-gray-400">#{{ evento.id_historial }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sin historial -->
+    <div *ngIf="!loading && historial.length === 0" class="bg-white rounded-lg shadow p-8 text-center">
+      <p class="text-gray-600 text-lg">No hay registros en el historial aún</p>
+      <button 
+        (click)="volver()"
+        class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+      >
+        Volver al Catálogo
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// src/app/app.ts
 
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router'; // ← Solo importa RouterOutlet
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet], // ← IMPÓRTALO AQUÍ
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('biblioteca-frontend');
+  title = 'biblioteca-frontend';
 }

@@ -1,0 +1,85 @@
+<!-- src/app/components/prestamos/lista-prestamos/lista-prestamos.component.html -->
+
+<div class="min-h-screen bg-gray-100">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center">
+          <span class="text-2xl font-bold text-blue-600">📚 Biblioteca</span>
+        </div>
+        <button 
+          (click)="volver()"
+          class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition"
+        >
+          ← Volver a Libros
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Mis Préstamos Activos</h1>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+      <p class="mt-4 text-gray-600">Cargando préstamos...</p>
+    </div>
+
+    <!-- Tabla -->
+    <div *ngIf="!loading && prestamos.length > 0" class="bg-white rounded-lg shadow overflow-hidden">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Libro ID</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Préstamo</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dev. Estimada</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <tr *ngFor="let prestamo of prestamos" class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ prestamo.id_prestamo }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ prestamo.id_libro }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ prestamo.fecha_prestamo }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ prestamo.fecha_devolucion_estimada }}</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
+                    [class.bg-green-100]="prestamo.estado === 'activo'"
+                    [class.text-green-800]="prestamo.estado === 'activo'"
+                    [class.bg-yellow-100]="prestamo.estado === 'pendiente'"
+                    [class.text-yellow-800]="prestamo.estado === 'pendiente'"
+                    [class.bg-red-100]="prestamo.estado === 'vencido'"
+                    [class.text-red-800]="prestamo.estado === 'vencido'">
+                {{ prestamo.estado }}
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <button 
+                (click)="irADevolucion(prestamo.id_prestamo|| 0)"
+                class="text-blue-600 hover:text-blue-900 mr-4"
+              >
+                Devolver
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sin préstamos -->
+    <div *ngIf="!loading && prestamos.length === 0" class="bg-white rounded-lg shadow p-8 text-center">
+      <p class="text-gray-600 text-lg">No tienes préstamos activos</p>
+      <button 
+        (click)="volver()"
+        class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+      >
+        Ver Catálogo de Libros
+      </button>
+    </div>
+  </div>
+</div>
